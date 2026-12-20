@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="中国邮政与顺丰、京东物流、中通、圆通、申通、韵达、极兔、德邦、菜鸟的多维物流对比网站。">
+  <title>物流对照｜中国邮政与主流物流公司对比</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" aria-label="物流对照首页">
+      <span class="brand-icon" aria-hidden="true">⇄</span>
+      <span><strong>物流对照</strong><small>LOGISTICS LENS</small></span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="主导航">
+      <a href="#compare">双雄对比</a>
+      <a href="#companies">公司档案</a>
+      <a href="#logic">竞争逻辑</a>
+      <a href="#scenarios">场景选择</a>
+      <a href="#future">未来坐标</a>
+    </nav>
+    <button class="menu-button" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="site-nav">
+      <i></i><i></i>
+    </button>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow"><span></span> 中国邮政 × 主流物流公司观察</p>
+          <h1>中国邮政与物流巨头，<br>从来不是<span class="accent-orange">同一种答案</span>。</h1>
+          <p class="hero-lead">有的公司把速度做成产品，有的把仓配做进供应链，有的靠规模与成本赢下电商件；中国邮政则同时背着普遍服务、乡村网络与市场化寄递。把“谁更强”换成“它在哪种逻辑里更强”，对比才真正有用。</p>
+          <div class="hero-actions">
+            <a class="button button-orange" href="#compare">开始选择对比 <span>→</span></a>
+            <a class="button button-line" href="#companies">查看十家公司</a>
+          </div>
+          <dl class="hero-stats">
+            <div><dt>1</dt><dd>固定基准：中国邮政</dd></div>
+            <div><dt>9</dt><dd>主要对照公司</dd></div>
+            <div><dt>7</dt><dd>统一观察维度</dd></div>
+            <div><dt>6</dt><dd>真实寄递场景</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero-visual reveal" aria-label="公共网络与市场效率两种物流逻辑的示意图" role="img">
+          <div class="visual-grid"></div>
+          <div class="visual-route route-a"></div>
+          <div class="visual-route route-b"></div>
+          <div class="logic-card public-card">
+            <span class="card-tag">PUBLIC NETWORK</span>
+            <strong>公共网络</strong>
+            <small>覆盖 · 公平 · 普遍服务</small>
+            <div class="network-dots dots-left" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+          </div>
+          <div class="logic-card market-card">
+            <span class="card-tag">MARKET ENGINE</span>
+            <strong>市场效率</strong>
+            <small>时效 · 成本 · 产业链</small>
+            <div class="speed-lines" aria-hidden="true"><i></i><i></i><i></i></div>
+          </div>
+          <div class="center-dial">
+            <small>CHOOSE</small>
+            <strong>VS</strong>
+            <span>不是排名</span>
+          </div>
+          <div class="visual-caption">同一个包裹，可能属于完全不同的商业系统。</div>
+        </div>
+      </div>
+      <div class="name-marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>中国邮政</span><i></i><span>顺丰</span><i></i><span>京东物流</span><i></i><span>中通</span><i></i><span>圆通</span><i></i><span>申通</span><i></i><span>韵达</span><i></i><span>极兔</span><i></i><span>德邦</span><i></i><span>菜鸟</span><i></i>
+          <span>中国邮政</span><i></i><span>顺丰</span><i></i><span>京东物流</span><i></i><span>中通</span><i></i><span>圆通</span><i></i><span>申通</span><i></i><span>韵达</span><i></i><span>极兔</span><i></i><span>德邦</span><i></i><span>菜鸟</span><i></i>
+        </div>
+      </div>
+    </section>
+
+    <section class="section compare-section" id="compare" aria-labelledby="compare-title">
+      <div class="section-heading reveal">
+        <div>
+          <p class="section-kicker">01 / 双雄对比</p>
+          <h2 id="compare-title">选一个对手，<br>看见中国邮政的<span class="serif-accent">不同侧面</span></h2>
+        </div>
+        <p>雷达图是本站建立的编辑观察量表，用 1—5 分帮助理解业务重心，不代表营收、市场份额、服务质量抽检或任何官方评价。切换公司，看两种网络逻辑如何交错。</p>
+      </div>
+
+      <div class="compare-console reveal">
+        <div class="compare-toolbar">
+          <div>
+            <span class="toolbar-label">固定基准</span>
+            <strong class="baseline-pill"><i>邮</i> 中国邮政</strong>
+          </div>
+          <span class="versus-word">VS</span>
+          <div class="challenger-picker">
+            <span class="toolbar-label">选择对照公司</span>
+            <div class="company-chips" id="company-chips" role="group" aria-label="选择对比公司"></div>
+          </div>
+        </div>
+
+        <div class="compare-grid">
+          <div class="radar-panel">
+            <div class="radar-head">
+              <div><small>EDITORIAL LENS</small><h3>七维观察雷达</h3></div>
+              <span>1—5 分 · 越高表示该维度越突出</span>
+            </div>
+            <div class="radar-wrap">
+              <svg id="radar-chart" viewBox="0 0 440 410" role="img" aria-labelledby="radar-title radar-desc">
+                <title id="radar-title">中国邮政与所选公司的七维对比雷达图</title>
+                <desc id="radar-desc">图表随所选的对照公司更新。</desc>
+              </svg>
+            </div>
+            <div class="radar-legend">
+              <span><i class="legend-post"></i>中国邮政</span>
+              <span><i class="legend-rival" id="rival-legend"></i><b id="rival-legend-name">顺丰</b></span>
+            </div>
+            <p class="radar-note">量表解释的是典型模式，不是每一张订单、每一条线路的绝对表现。</p>
+          </div>
+
+          <div class="duel-panel">
+            <div class="duel-card post-profile">
+              <div class="profile-top">
+                <span class="monogram post-mark">邮</span>
+                <div><small>BASELINE / 综合公共网络</small><h3>中国邮政</h3></div>
+                <b>基准</b>
+              </div>
+              <p class="profile-thesis">用一张广覆盖网络，同时完成制度性普遍服务与市场化寄递。</p>
+              <div class="profile-rows">
+                <div><span>最强标签</span><strong>覆盖广度 · 乡村深度 · 公共服务</strong></div>
+                <div><span>业务组合</span><strong>普遍服务 + 寄递 + 金融 + 渠道 + 跨境</strong></div>
+                <div><span>核心张力</span><strong>公共责任与市场价格机制如何同时成立</strong></div>
+              </div>
+              <div class="profile-advice">
+                <span><b>更适合</b>偏远可达、助农上行、综合网点服务</span>
+                <span><b>要核对</b>具体产品、地区时效、结算条款与服务标准</span>
+              </div>
+            </div>
+
+            <div class="duel-card rival-profile" id="rival-profile">
+              <div class="profile-top">
+                <span class="monogram" id="rival-monogram">顺</span>
+                <div><small id="rival-type">DIRECT / 直营品质快递</small><h3 id="rival-name">顺丰</h3></div>
+                <b id="rival-rank">对照</b>
+              </div>
+              <p class="profile-thesis" id="rival-thesis">以直营网络、时效产品和综合物流能力建立中高端市场认知。</p>
+              <div class="profile-rows">
+                <div><span>最强标签</span><strong id="rival-strength">高时效 · 直营控制 · 供应链与国际</strong></div>
+                <div><span>商业逻辑</span><strong id="rival-model">品质与确定性驱动，向综合物流解决方案延伸</strong></div>
+                <div><span>主要边界</span><strong id="rival-limit">高标准伴随更高成本，低价电商件并非优势主场</strong></div>
+              </div>
+              <div class="profile-advice">
+                <span><b>更适合</b><em id="rival-fit">商务急件、高价值货、仓配与国际物流</em></span>
+                <span><b>要核对</b><em id="rival-check">报价、服务层级、偏远附加与货类限制</em></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section companies-section" id="companies" aria-labelledby="companies-title">
+      <div class="section-heading reveal">
+        <div>
+          <p class="section-kicker">02 / 公司档案</p>
+          <h2 id="companies-title">十家公司，<br>不是十种速度，而是<span class="serif-accent">十种组织方式</span></h2>
+        </div>
+        <p>点击任一公司卡片，会把该公司送入上方的“中国邮政 VS 对手”对比台。这里使用文字标识，不代表各公司官方视觉系统。</p>
+      </div>
+
+      <div class="company-filters reveal" role="group" aria-label="按模式筛选公司">
+        <button class="filter-button active" type="button" data-filter="all">全部 10</button>
+        <button class="filter-button" type="button" data-filter="network">综合网络</button>
+        <button class="filter-button" type="button" data-filter="direct">直营品质</button>
+        <button class="filter-button" type="button" data-filter="scale">规模快递</button>
+        <button class="filter-button" type="button" data-filter="supply">仓配与供应链</button>
+        <button class="filter-button" type="button" data-filter="platform">平台协同</button>
+      </div>
+
+      <div class="company-grid" id="company-grid"></div>
+    </section>
+
+    <section class="section logic-section" id="logic" aria-labelledby="logic-title">
+      <div class="logic-intro reveal">
+        <p class="section-kicker light">03 / 竞争逻辑</p>
+        <h2 id="logic-title">别只问谁更大，<br>先问它们分别<span class="serif-accent">靠什么赢</span></h2>
+        <p>营收、件量和网络数当然重要，但商业模式的差异更能解释：同一票货，为什么有人愿意出更高的价格，为什么有人能承受更低单价。</p>
+      </div>
+
+      <div class="logic-stack">
+        <article class="logic-row reveal">
+          <div class="logic-number">01</div>
+          <div class="logic-title"><span>公共网络逻辑</span><h3>覆盖本身就是价值</h3><b>中国邮政</b></div>
+          <p>偏远地区、乡村和基础服务未必有足够密度形成高利润，但网络仍须存在。它换来的是社会可及性，也形成难以完全复制的末梢深度。</p>
+          <div class="logic-tags"><i>广覆盖</i><i>普遍服务</i><i>综合网点</i></div>
+        </article>
+        <article class="logic-row reveal">
+          <div class="logic-number">02</div>
+          <div class="logic-title"><span>品质与链条逻辑</span><h3>把不确定性变成承诺</h3><b>顺丰 · 京东物流 · 德邦</b></div>
+          <p>通过直营、仓网、航空、信息系统或细分货类能力提高控制力。客户买的不只是运输，而是少出错、可追踪、能协同供应链的确定性。</p>
+          <div class="logic-tags"><i>高时效</i><i>仓配一体</i><i>大件能力</i></div>
+        </article>
+        <article class="logic-row reveal">
+          <div class="logic-number">03</div>
+          <div class="logic-title"><span>规模网络逻辑</span><h3>用密度摊薄每一票成本</h3><b>中通 · 圆通 · 申通 · 韵达 · 极兔</b></div>
+          <p>加盟网络、自动化分拨和庞大电商件流量形成规模效应。竞争焦点是单票成本、网络稳定与精细运营，同时承受价格波动和服务一致性压力。</p>
+          <div class="logic-tags"><i>规模效应</i><i>成本控制</i><i>电商件</i></div>
+        </article>
+        <article class="logic-row reveal">
+          <div class="logic-number">04</div>
+          <div class="logic-title"><span>平台协同逻辑</span><h3>自己不一定要握住每一辆车</h3><b>菜鸟</b></div>
+          <p>用数据、仓网、系统与合作伙伴连接物流资源，为商家提供一体化履约。优势在协同与弹性，挑战在多方协同下的体验一致性。</p>
+          <div class="logic-tags"><i>平台调度</i><i>数据协同</i><i>弹性资源</i></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section scenario-section" id="scenarios" aria-labelledby="scenarios-title">
+      <div class="section-heading reveal">
+        <div>
+          <p class="section-kicker">04 / 场景选择</p>
+          <h2 id="scenarios-title">没有“永远最强”，<br>只有<span class="serif-accent">更匹配的一票货</span></h2>
+        </div>
+        <p>选择一个真实任务，查看应优先考虑哪些公司、为什么，以及询价前必须核对什么。这是决策起点，不替代具体报价、合同和服务范围确认。</p>
+      </div>
+
+      <div class="scenario-console reveal">
+        <div class="scenario-tabs" id="scenario-tabs" role="tablist" aria-label="选择物流场景"></div>
+        <div class="scenario-result" id="scenario-result" role="tabpanel" aria-live="polite">
+          <div class="scenario-result-head">
+            <div><small id="scenario-label">SCENARIO 01</small><h3 id="scenario-title">寄往偏远乡镇</h3></div>
+            <p id="scenario-summary"></p>
+          </div>
+          <div class="candidate-grid" id="candidate-grid"></div>
+          <div class="scenario-check"><span>下单前核对</span><p id="scenario-check"></p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section future-section" id="future" aria-labelledby="future-title">
+      <div class="future-copy reveal">
+        <p class="section-kicker light">05 / 未来坐标</p>
+        <h2 id="future-title">下一轮竞争，<br>可能不只在<span class="serif-accent">“更快更便宜”</span></h2>
+        <p>价格与时效仍是入场券，但持续性会越来越取决于是否能反复优化整个系统，并让客户、网络和社会同时受益。</p>
+      </div>
+      <div class="future-grid">
+        <article class="reveal"><span>01</span><h3>端到端履约</h3><p>从工厂、仓储到消费者，减少交接、返工和等待。单点提速不等于全程更快。</p><b>看：全链路时效与异常闭环</b></article>
+        <article class="reveal"><span>02</span><h3>城乡双向流通</h3><p>不只是把商品送下乡，也要让农品稳定进城，利用回程、冷链与渠道减少空载。</p><b>看：返程利用、损耗与复购</b></article>
+        <article class="reveal"><span>03</span><h3>跨境与全球网络</h3><p>跨境竞争涉及干线、清关、海外仓与尾程，任何一个节点波动都会被放大。</p><b>看：全链可视与多节点韧性</b></article>
+        <article class="reveal"><span>04</span><h3>智能与绿色物流</h3><p>自动化、算法和循环包装都要回到成本、碳排与一线体验，不能只做展示项目。</p><b>看：单位包裹资源消耗</b></article>
+        <article class="reveal"><span>05</span><h3>末端服务网络</h3><p>驿站、网点、快递柜和上门投递需要重新组合。密度和便利背后是站点盈利与人员负荷。</p><b>看：体验、成本与劳动强度</b></article>
+        <article class="reveal"><span>06</span><h3>产业供应链嵌入</h3><p>物流从费用项变为产业基础设施：库存、订单、金融与销售计划深度协同。</p><b>看：库存周转与客户续约</b></article>
+      </div>
+      <div class="future-callout reveal">
+        <span class="callout-mark">结论</span>
+        <p>中国邮政的优势，不应只用快递件量衡量；顺丰、京东、中通、菜鸟们也不只是“速度不同的快递”。真正有效的对比，是把<em>网络目的、商业模式、服务约束和可持续能力</em>放在同一张表里。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#top"><span class="brand-icon" aria-hidden="true">⇄</span><span><strong>物流对照</strong><small>LOGISTICS LENS</small></span></a>
+    <p>本站是基于公开业务定位整理的教育性与决策辅助观察，不是各公司官方页面，也不构成采购、投资或法律建议。公司战略与产品会持续变化，实际选择请以最新报价、合同和官方服务条款为准。</p>
+    <a href="#top">返回顶部 ↑</a>
+  </footer>
+</body>
+</html>
