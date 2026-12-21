@@ -615,6 +615,102 @@ async function loadPublishedContent() {
   }
 }
 
+function setupIdentityVerification() {
+  const modal = $("#identity-modal");
+  const dialog = $(".identity-dialog", modal);
+  const openButton = $("#identity-open");
+  const formStep = $("#identity-form-step");
+  const resultStep = $("#identity-result-step");
+  const form = $("#identity-form");
+  const input = $("#identity-name");
+  const error = $("#identity-error");
+  const special = $("#identity-special");
+  const random = $("#identity-random");
+  const specialMessage = $("#special-message");
+  const randomGreeting = $("#random-greeting");
+  const randomBlessing = $("#random-blessing");
+  const specialText = "葛文婷老师您好！相聚虽短，收获颇丰。短短数月，不仅学到了知识，更打开了看世界的眼界，这段时光格外珍贵。";
+  const blessings = [
+    "愿你所求皆如愿，所行化坦途，每一天都有值得珍藏的小欢喜。",
+    "愿你眼里有光，心中有梦，脚下有路，在新的旅程里遇见更好的风景。",
+    "愿每一次出发都有收获，每一次抵达都有惊喜，前路温柔且明亮。",
+    "愿日子滚烫，生活明朗，万事顺遂；既有迎风而上的勇气，也有满载而归的喜悦。",
+    "愿你保持热爱，奔赴山海，所遇皆善意，所行皆坦途。",
+    "愿好运常伴，平安喜乐，心想事成；愿你珍惜的时光，也温柔地回应你。",
+    "愿你带着好奇继续看世界，带着笃定继续成为自己，未来繁花似锦。"
+  ];
+  let lastBlessing = -1;
+
+  function openModal() {
+    modal.hidden = false;
+    modal.classList.remove("special-mode");
+    formStep.hidden = false;
+    resultStep.hidden = true;
+    special.hidden = true;
+    random.hidden = true;
+    error.textContent = "";
+    input.value = "";
+    document.body.classList.add("modal-open");
+    requestAnimationFrame(() => input.focus());
+  }
+
+  function closeModal() {
+    modal.hidden = true;
+    document.body.classList.remove("modal-open");
+    openButton.focus();
+  }
+
+  function resetVerification() {
+    modal.classList.remove("special-mode");
+    resultStep.hidden = true;
+    formStep.hidden = false;
+    special.hidden = true;
+    random.hidden = true;
+    input.value = "";
+    error.textContent = "";
+    dialog.scrollTo({ top: 0, behavior: "auto" });
+    requestAnimationFrame(() => input.focus());
+  }
+
+  openButton.addEventListener("click", openModal);
+  $$("[data-identity-close]", modal).forEach((control) => control.addEventListener("click", closeModal));
+  $("#identity-reset").addEventListener("click", resetVerification);
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !modal.hidden) closeModal();
+  });
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const name = input.value.trim().replace(/\s+/g, " ");
+    if (!name) {
+      error.textContent = "请先输入您的姓名";
+      input.focus();
+      return;
+    }
+
+    const compactName = name.replace(/\s/g, "");
+    formStep.hidden = true;
+    resultStep.hidden = false;
+    dialog.scrollTo({ top: 0, behavior: "auto" });
+
+    if (compactName === "葛文婷" || compactName === "葛文婷老师") {
+      modal.classList.add("special-mode");
+      special.hidden = false;
+      random.hidden = true;
+      specialMessage.textContent = specialText;
+    } else {
+      modal.classList.remove("special-mode");
+      special.hidden = true;
+      random.hidden = false;
+      randomGreeting.textContent = `${name}，你好！`;
+      let index = Math.floor(Math.random() * blessings.length);
+      if (index === lastBlessing) index = (index + 1) % blessings.length;
+      lastBlessing = index;
+      randomBlessing.textContent = blessings[index];
+    }
+  });
+}
+
 function setupHeroShowcase() {
   const showcase = $("#hero-showcase");
   const slides = $$(".hero-slide", showcase);
@@ -686,5 +782,6 @@ function setupHeroShowcase() {
   showSlide(0);
 }
 
+setupIdentityVerification();
 setupHeroShowcase();
 loadPublishedContent();
