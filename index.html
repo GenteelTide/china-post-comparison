@@ -38,6 +38,10 @@
           <div class="hero-actions">
             <a class="button button-orange" href="#compare">开始选择对比 <span>→</span></a>
             <a class="button button-line" href="#companies">查看十家公司</a>
+            <button class="button button-verify" type="button" id="identity-open">
+              <span class="verify-spark" aria-hidden="true">✦</span>
+              身份验证
+            </button>
           </div>
           <dl class="hero-stats">
             <div><dt>1</dt><dd>固定基准：中国邮政</dd></div>
@@ -392,6 +396,48 @@
       </div>
     </section>
   </main>
+
+  <div class="identity-modal" id="identity-modal" hidden>
+    <div class="identity-backdrop" data-identity-close></div>
+    <section class="identity-dialog" role="dialog" aria-modal="true" aria-labelledby="identity-title" aria-describedby="identity-description">
+      <button class="identity-close" type="button" data-identity-close aria-label="关闭身份验证">×</button>
+      <div class="identity-form-step" id="identity-form-step">
+        <span class="identity-kicker">A NAME, A MOMENT</span>
+        <h2 id="identity-title">请输入您的姓名</h2>
+        <p id="identity-description">输入姓名，看看这里为你准备了什么。</p>
+        <form id="identity-form" novalidate>
+          <label for="identity-name">您的姓名</label>
+          <div class="identity-input-wrap">
+            <input id="identity-name" name="name" type="text" maxlength="30" autocomplete="name" placeholder="请在这里写下姓名">
+            <span aria-hidden="true">✦</span>
+          </div>
+          <p class="identity-error" id="identity-error" role="alert"></p>
+          <button class="identity-submit" type="submit">确认 <span>→</span></button>
+        </form>
+      </div>
+
+      <div class="identity-result-step" id="identity-result-step" hidden>
+        <div class="identity-special" id="identity-special" hidden>
+          <div class="special-topline">
+            <span>致 葛文婷老师</span>
+            <i></i>
+            <small>WITH SINCERE THANKS</small>
+          </div>
+          <div class="special-seal" aria-hidden="true"><span>致谢</span><small>GRATITUDE</small></div>
+          <p class="special-message" id="special-message"></p>
+          <div class="special-signature"><i></i><span>珍惜相遇 · 铭记同行</span><i></i></div>
+        </div>
+
+        <div class="identity-random" id="identity-random" hidden>
+          <span class="random-kicker">A LITTLE BLESSING FOR YOU</span>
+          <h2 id="random-greeting"></h2>
+          <p id="random-blessing"></p>
+          <div class="random-sparkles" aria-hidden="true"><span>✦</span><i></i><i></i><span>✧</span></div>
+        </div>
+        <button class="identity-reset" id="identity-reset" type="button">← 重新输入姓名</button>
+      </div>
+    </section>
+  </div>
 
   <footer class="site-footer">
     <a class="brand footer-brand" href="#top"><span class="brand-icon" aria-hidden="true">⇄</span><span><strong>物流对照</strong><small>LOGISTICS LENS</small></span></a>
