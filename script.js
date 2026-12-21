@@ -3,7 +3,7 @@
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
-const dimensions = [
+let dimensions = [
   { key: "coverage", label: "覆盖面" },
   { key: "speed", label: "时效体验" },
   { key: "supply", label: "仓配供应" },
@@ -13,7 +13,7 @@ const dimensions = [
   { key: "public", label: "公共乡村" }
 ];
 
-const baseline = {
+let baseline = {
   name: "中国邮政",
   scores: {
     coverage: 5,
@@ -26,7 +26,7 @@ const baseline = {
   }
 };
 
-const companies = [
+let companies = [
   {
     id: "sf",
     name: "顺丰",
@@ -191,7 +191,7 @@ const companies = [
   }
 ];
 
-const scenarios = [
+let scenarios = [
   {
     id: "remote",
     short: "覆盖优先",
@@ -545,3 +545,146 @@ bindEvents();
 selectCompany(activeCompanyId);
 selectScenario(activeScenarioId);
 setupObservers();
+
+function applySiteContent(site) {
+  document.title = site.title;
+  const description = $('meta[name="description"]');
+  if (description) description.setAttribute("content", site.description);
+
+  const heading = $(".hero h1");
+  const accent = createElement("span", "accent-orange", site.heroAccent);
+  heading.replaceChildren(
+    document.createTextNode(site.heroLine1),
+    document.createElement("br"),
+    document.createTextNode(site.heroLine2),
+    accent
+  );
+  $(".hero-lead").textContent = site.heroLead;
+}
+
+function applyBaselineContent() {
+  const baselinePill = $(".baseline-pill");
+  if (baselinePill) {
+    baselinePill.replaceChildren(
+      createElement("i", "", "邮"),
+      document.createTextNode(` ${baseline.name}`)
+    );
+  }
+  const profileName = $(".post-profile h3");
+  if (profileName) profileName.textContent = baseline.name;
+
+  const legend = $(".radar-legend > span:first-child");
+  if (legend) {
+    legend.replaceChildren(
+      createElement("i", "legend-post"),
+      document.createTextNode(baseline.name)
+    );
+  }
+}
+
+async function loadPublishedContent() {
+  if (!window.location.protocol.startsWith("http")) return;
+  try {
+    const response = await fetch("/api/content", { cache: "no-store" });
+    if (!response.ok) return;
+    const data = await response.json();
+    const published = data.content;
+    if (!published) return;
+
+    dimensions = published.dimensions;
+    baseline = published.baseline;
+    companies = published.companies;
+    scenarios = published.scenarios;
+    activeCompanyId = companies.some((company) => company.id === activeCompanyId)
+      ? activeCompanyId
+      : companies[0]?.id;
+    activeScenarioId = scenarios.some((scenario) => scenario.id === activeScenarioId)
+      ? activeScenarioId
+      : scenarios[0]?.id;
+
+    applySiteContent(published.site);
+    applyBaselineContent();
+    renderCompanyChips();
+    renderCompanyGrid();
+    renderScenarios();
+    selectCompany(activeCompanyId);
+    selectScenario(activeScenarioId);
+    applyCompanyFilter(activeFilter);
+  } catch {
+    // Direct file preview and static hosting keep the embedded fallback content.
+  }
+}
+
+function setupHeroShowcase() {
+  const showcase = $("#hero-showcase");
+  const slides = $$(".hero-slide", showcase);
+  const dots = $$(".showcase-dot", showcase);
+  const progress = $("#showcase-progress-bar");
+  const pauseButton = $("#showcase-pause");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let current = 0;
+  let timer = null;
+  let paused = reducedMotion;
+
+  showcase.setAttribute("tabindex", "0");
+
+  function restartProgress() {
+    progress.classList.remove("run");
+    void progress.offsetWidth;
+    if (!paused) progress.classList.add("run");
+  }
+
+  function schedule() {
+    clearInterval(timer);
+    timer = null;
+    if (paused || document.hidden) return;
+    timer = setInterval(() => showSlide(current + 1), 6000);
+  }
+
+  function showSlide(index) {
+    current = (index + slides.length) % slides.length;
+    slides.forEach((slide, slideIndex) => {
+      const active = slideIndex === current;
+      slide.classList.toggle("active", active);
+      slide.setAttribute("aria-hidden", String(!active));
+    });
+    dots.forEach((dot, dotIndex) => {
+      const active = dotIndex === current;
+      dot.classList.toggle("active", active);
+      dot.setAttribute("aria-selected", String(active));
+    });
+    restartProgress();
+    schedule();
+  }
+
+  function updatePauseState() {
+    showcase.classList.toggle("hero-showcase-paused", paused);
+    pauseButton.textContent = paused ? "▶" : "Ⅱ";
+    pauseButton.setAttribute("aria-label", paused ? "继续自动轮播" : "暂停自动轮播");
+  }
+
+  pauseButton.addEventListener("click", () => {
+    paused = !paused;
+    updatePauseState();
+    if (!paused) restartProgress();
+    schedule();
+  });
+  $("#showcase-prev").addEventListener("click", () => showSlide(current - 1));
+  $("#showcase-next").addEventListener("click", () => showSlide(current + 1));
+  dots.forEach((dot) => dot.addEventListener("click", () => showSlide(Number(dot.dataset.slideTo))));
+  showcase.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") showSlide(current - 1);
+    if (event.key === "ArrowRight") showSlide(current + 1);
+    if (event.key === " ") {
+      event.preventDefault();
+      pauseButton.click();
+    }
+  });
+  document.addEventListener("visibilitychange", schedule);
+
+  updatePauseState();
+  showSlide(0);
+}
+
+setupHeroShowcase();
+loadPublishedContent();
