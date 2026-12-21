@@ -47,30 +47,161 @@
           </dl>
         </div>
 
-        <div class="hero-visual reveal" aria-label="公共网络与市场效率两种物流逻辑的示意图" role="img">
-          <div class="visual-grid"></div>
-          <div class="visual-route route-a"></div>
-          <div class="visual-route route-b"></div>
-          <div class="logic-card public-card">
-            <span class="card-tag">PUBLIC NETWORK</span>
-            <strong>公共网络</strong>
-            <small>覆盖 · 公平 · 普遍服务</small>
-            <div class="network-dots dots-left" aria-hidden="true">
-              <i></i><i></i><i></i><i></i><i></i><i></i>
+        <div class="hero-visual reveal" id="hero-showcase" aria-label="物流动态主题轮播">
+          <div class="hero-slides">
+            <article class="hero-slide active" data-slide="0" aria-hidden="false">
+              <div class="slide-heading">
+                <span>01 / PUBLIC NETWORK</span>
+                <h2>一张邮路，抵达地图边缘</h2>
+                <p>覆盖不只是网点数量，更是低密度地区仍然被连接的能力。</p>
+              </div>
+              <svg class="scene scene-postal" viewBox="0 0 560 370" role="img" aria-label="邮政车辆沿乡村邮路驶过村庄的动态插画">
+                <defs>
+                  <linearGradient id="skyPostal" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#f3c84b"/>
+                    <stop offset="1" stop-color="#f5a44b"/>
+                  </linearGradient>
+                  <path id="postalRoadPath" d="M-30 302 C90 272 118 203 218 226 C300 246 326 294 432 263 C492 245 516 208 590 226"/>
+                </defs>
+                <rect width="560" height="370" rx="4" fill="url(#skyPostal)"/>
+                <circle class="scene-sun" cx="440" cy="82" r="40" fill="#fff5bd"/>
+                <path d="M0 230 C95 138 175 160 258 223 C344 146 446 133 560 210 L560 370 L0 370Z" fill="#146c55"/>
+                <path d="M0 268 C112 207 215 238 304 276 C389 223 486 223 560 257 L560 370 L0 370Z" fill="#0b4639"/>
+                <g class="village" fill="#0a3028">
+                  <path d="M57 232h58v50H57zM47 232l39-30 39 30z"/>
+                  <path d="M145 244h45v42h-45zM137 244l30-23 31 23z"/>
+                  <path d="M444 219h55v58h-55zM434 219l38-29 38 29z"/>
+                  <path d="M505 246h36v35h-36zM500 246l23-18 23 18z"/>
+                </g>
+                <g class="village-windows" fill="#f3c84b">
+                  <rect x="76" y="247" width="9" height="11"/><rect x="94" y="247" width="9" height="11"/>
+                  <rect x="161" y="257" width="8" height="10"/><rect x="466" y="239" width="9" height="11"/>
+                  <rect x="485" y="239" width="9" height="11"/><rect x="518" y="258" width="7" height="9"/>
+                </g>
+                <use href="#postalRoadPath" fill="none" stroke="#f4e9c4" stroke-width="24" stroke-linecap="round"/>
+                <use href="#postalRoadPath" fill="none" stroke="#234d45" stroke-width="2" stroke-dasharray="9 11" class="road-dashes"/>
+                <g class="moving-postal-truck">
+                  <animateMotion dur="7s" repeatCount="indefinite" rotate="auto"><mpath href="#postalRoadPath"/></animateMotion>
+                  <g transform="translate(-28 -25)">
+                    <rect x="2" y="5" width="38" height="27" rx="3" fill="#f8f1dc"/>
+                    <path d="M40 12h13l10 11v9H40z" fill="#0b4f3f"/>
+                    <circle cx="14" cy="34" r="6" fill="#081b23"/><circle cx="53" cy="34" r="6" fill="#081b23"/>
+                    <circle cx="14" cy="34" r="2.5" fill="#f8f1dc"/><circle cx="53" cy="34" r="2.5" fill="#f8f1dc"/>
+                    <path d="M12 16h15v10H12z" fill="#f3c84b"/>
+                  </g>
+                </g>
+                <g class="signal-pins" fill="#fff">
+                  <circle class="pin-pulse" cx="65" cy="205" r="5"/><circle class="pin-pulse delay" cx="444" cy="192" r="5"/><circle class="pin-pulse later" cx="521" cy="222" r="5"/>
+                </g>
+                <text x="24" y="31" fill="#081b23" font-size="9" font-weight="700" letter-spacing="2">EVERYWHERE / 乡村可达</text>
+              </svg>
+            </article>
+
+            <article class="hero-slide" data-slide="1" aria-hidden="true">
+              <div class="slide-heading">
+                <span>02 / SMART SUPPLY CHAIN</span>
+                <h2>包裹还没靠近，系统已经知道</h2>
+                <p>仓储、库存与订单协同，把等待和重复搬运压缩到更少。</p>
+              </div>
+              <svg class="scene scene-warehouse" viewBox="0 0 560 370" role="img" aria-label="智能仓库传送带和包裹移动的动态插画">
+                <defs>
+                  <linearGradient id="warehouseBg" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#103c49"/>
+                    <stop offset="1" stop-color="#071b23"/>
+                  </linearGradient>
+                  <linearGradient id="scanBeam" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#f56a3f" stop-opacity="0"/>
+                    <stop offset="1" stop-color="#f56a3f" stop-opacity=".8"/>
+                  </linearGradient>
+                </defs>
+                <rect width="560" height="370" rx="4" fill="url(#warehouseBg)"/>
+                <g opacity=".18" stroke="#fff" stroke-width="1"><path d="M0 74h560M0 148h560M0 222h560M0 296h560M112 0v370M224 0v370M336 0v370M448 0v370"/></g>
+                <g class="warehouse-racks">
+                  <path d="M42 104h145M42 158h145M42 212h145M42 266h145M52 100v170M177 100v170" fill="none" stroke="#77b8b2" stroke-width="4" stroke-linecap="round"/>
+                  <g fill="#f3c84b"><rect x="65" y="124" width="37" height="29"/><rect x="108" y="124" width="55" height="29" fill="#f56a3f"/></g>
+                  <g fill="#d7e7df"><rect x="64" y="230" width="52" height="31"/><rect x="124" y="230" width="38" height="31" fill="#e7cfa0"/></g>
+                  <g fill="#f56a3f"><rect x="61" y="177" width="42" height="30"/><rect x="110" y="177" width="51" height="30" fill="#f3c84b"/></g>
+                </g>
+                <g class="warehouse-data" fill="none" stroke="#f56a3f" stroke-width="2">
+                  <path d="M393 93h42v-22h46v33h41" stroke-dasharray="5 6"/><circle cx="393" cy="93" r="4" fill="#f56a3f"/><circle cx="522" cy="104" r="4" fill="#f56a3f"/>
+                </g>
+                <rect x="367" y="139" width="132" height="72" rx="3" fill="#f6f1e2"/>
+                <text x="383" y="164" fill="#0c2630" font-size="8" letter-spacing="1">ORDER / 实时协同</text>
+                <g fill="#0c2630"><rect x="383" y="178" width="48" height="5" rx="2"/><rect x="383" y="190" width="82" height="5" rx="2" opacity=".2"/><rect x="478" y="177" width="6" height="20" rx="3" fill="#1ba878"/></g>
+                <g class="conveyor">
+                  <rect x="34" y="302" width="492" height="25" rx="12" fill="#d6e2dd"/>
+                  <g fill="#0c2630"><circle cx="72" cy="315" r="7"/><circle cx="142" cy="315" r="7"/><circle cx="212" cy="315" r="7"/><circle cx="282" cy="315" r="7"/><circle cx="352" cy="315" r="7"/><circle cx="422" cy="315" r="7"/><circle cx="492" cy="315" r="7"/></g>
+                  <rect x="65" y="312" width="417" height="3" rx="1" fill="#f56a3f"/>
+                </g>
+                <g class="moving-box box-a">
+                  <g transform="translate(0 0)"><rect width="58" height="43" fill="#e7cfa0"/><path d="M0 0l16 10 26-10M16 10v33" fill="none" stroke="#b99559" stroke-width="2"/><rect x="24" y="20" width="20" height="12" fill="#fff" opacity=".8"/></g>
+                </g>
+                <g class="moving-box box-b delay">
+                  <g><rect width="47" height="35" fill="#f56a3f"/><path d="M0 0l13 8 22-8M13 8v27" fill="none" stroke="#b84725" stroke-width="2"/></g>
+                </g>
+                <g class="moving-box box-c later">
+                  <g><rect width="64" height="46" fill="#f3c84b"/><path d="M0 0l18 11 29-11M18 11v35" fill="none" stroke="#ae8121" stroke-width="2"/></g>
+                </g>
+                <g class="scanner"><rect x="302" y="250" width="22" height="31" rx="4" fill="#081b23"/><circle cx="313" cy="259" r="4" fill="#f56a3f"/><path d="M313 273L283 305H343Z" fill="url(#scanBeam)"/></g>
+                <text x="24" y="31" fill="#fff" font-size="9" font-weight="700" letter-spacing="2" opacity=".75">VISIBLE / 全链可视</text>
+              </svg>
+            </article>
+
+            <article class="hero-slide" data-slide="2" aria-hidden="true">
+              <div class="slide-heading">
+                <span>03 / GLOBAL CONNECTION</span>
+                <h2>跨过边界，网络仍在同一节奏</h2>
+                <p>干线、清关、海外仓与尾程协同，复杂链路需要更透明的节点。</p>
+              </div>
+              <svg class="scene scene-global" viewBox="0 0 560 370" role="img" aria-label="包裹环绕地球并沿国际线路移动的动态插画">
+                <defs>
+                  <radialGradient id="globeFill" cx=".34" cy=".28" r=".85">
+                    <stop offset="0" stop-color="#4389a1"/>
+                    <stop offset=".55" stop-color="#174f63"/>
+                    <stop offset="1" stop-color="#0b2935"/>
+                  </radialGradient>
+                  <linearGradient id="globalBg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0a222c"/><stop offset="1" stop-color="#123c4a"/></linearGradient>
+                  <path id="globalRouteOne" d="M92 179 C158 42 419 57 468 178"/>
+                  <path id="globalRouteTwo" d="M111 255 C196 334 403 326 463 241"/>
+                </defs>
+                <rect width="560" height="370" rx="4" fill="url(#globalBg)"/>
+                <g opacity=".12" stroke="#fff"><path d="M0 74h560M0 148h560M0 222h560M0 296h560M112 0v370M224 0v370M336 0v370M448 0v370"/></g>
+                <circle cx="280" cy="194" r="112" fill="url(#globeFill)" stroke="#7ac2cf" stroke-width="1.5"/>
+                <g class="globe-lines" fill="none" stroke="#b4e3e8" stroke-width="1" opacity=".55">
+                  <ellipse cx="280" cy="194" rx="47" ry="112"/><ellipse cx="280" cy="194" rx="86" ry="112"/>
+                  <path d="M168 194h224M184 144c60 25 132 25 192 0M184 244c60-25 132-25 192 0"/>
+                </g>
+                <g class="globe-land" fill="#7bc5a3" opacity=".78">
+                  <path d="M213 111c24-22 62-26 84-11 14 10 2 28-9 37-13 11-20 30-35 27-19-4-12-28-30-34-10-4-15-11-10-19Z"/>
+                  <path d="M326 165c18-9 42 5 48 24 5 15-5 31-18 39-13 9-33 4-38-9-6-16 1-24-8-36-5-7 5-14 16-18Z"/>
+                  <path d="M220 220c17-7 36 6 31 21-6 17-26 29-38 19-8-7-6-31 7-40Z"/>
+                </g>
+                <g class="global-orbit orbit-one"><ellipse cx="280" cy="194" rx="213" ry="73" transform="rotate(-13 280 194)" fill="none" stroke="#f56a3f" stroke-width="1.4" stroke-dasharray="5 8"/></g>
+                <g class="moving-parcel parcel-one">
+                  <animateMotion dur="6s" repeatCount="indefinite"><mpath href="#globalRouteOne"/></animateMotion>
+                  <g transform="translate(-15 -15)"><rect width="30" height="30" rx="3" fill="#f56a3f"/><path d="M0 0l8 6 22-6M8 6v24" fill="none" stroke="#7f2e18" stroke-width="1.5"/></g>
+                </g>
+                <g class="moving-parcel parcel-two">
+                  <animateMotion dur="7s" repeatCount="indefinite"><mpath href="#globalRouteTwo"/></animateMotion>
+                  <g transform="translate(-12 -12)"><rect width="24" height="24" rx="3" fill="#f3c84b"/><path d="M0 0l7 5 17-5M7 5v19" fill="none" stroke="#8a6816" stroke-width="1.4"/></g>
+                </g>
+                <g class="global-nodes" fill="#f3c84b"><circle class="node-pulse" cx="150" cy="144" r="5"/><circle class="node-pulse delay" cx="409" cy="127" r="5"/><circle class="node-pulse later" cx="421" cy="252" r="5"/></g>
+                <g fill="#fff"><text x="24" y="31" font-size="9" font-weight="700" letter-spacing="2" opacity=".75">CONNECTED / 全球协同</text><text x="496" y="345" font-size="7" opacity=".45">24H NETWORK</text></g>
+              </svg>
+            </article>
+          </div>
+
+          <div class="showcase-controls">
+            <button class="showcase-arrow" type="button" id="showcase-prev" aria-label="上一张动态图">←</button>
+            <div class="showcase-dots" id="showcase-dots" role="tablist" aria-label="选择动态主视觉">
+              <button class="showcase-dot active" type="button" data-slide-to="0" aria-label="乡村邮路" aria-selected="true"><i></i><span>乡村邮路</span></button>
+              <button class="showcase-dot" type="button" data-slide-to="1" aria-label="智能仓配" aria-selected="false"><i></i><span>智能仓配</span></button>
+              <button class="showcase-dot" type="button" data-slide-to="2" aria-label="全球寄递" aria-selected="false"><i></i><span>全球寄递</span></button>
             </div>
+            <button class="showcase-arrow" type="button" id="showcase-next" aria-label="下一张动态图">→</button>
+            <button class="showcase-pause" type="button" id="showcase-pause" aria-label="暂停自动轮播">Ⅱ</button>
           </div>
-          <div class="logic-card market-card">
-            <span class="card-tag">MARKET ENGINE</span>
-            <strong>市场效率</strong>
-            <small>时效 · 成本 · 产业链</small>
-            <div class="speed-lines" aria-hidden="true"><i></i><i></i><i></i></div>
-          </div>
-          <div class="center-dial">
-            <small>CHOOSE</small>
-            <strong>VS</strong>
-            <span>不是排名</span>
-          </div>
-          <div class="visual-caption">同一个包裹，可能属于完全不同的商业系统。</div>
+          <div class="showcase-progress"><i id="showcase-progress-bar"></i></div>
         </div>
       </div>
       <div class="name-marquee" aria-hidden="true">
